@@ -4,20 +4,25 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Number of small carpets:");
-            int small =int.Parse(Console.ReadLine());
-            Console.WriteLine("Number of Large carpets:");
-            int large = int.Parse(Console.ReadLine());
-            Console.WriteLine("price per small room :25$");
-            Console.WriteLine("price per large room :35$");
-            int cost = (25 * small) + (35 * large);
-            Console.WriteLine($"cost :{cost:F2}$");
-            double tax = cost * .06;
-            Console.WriteLine($"Tax:{tax:F2}");
+            int perSmallCharge = 25;
+            int perLargeCharge = 35;
+            const double tax = 0.06;
+            const int estimateDays = 30;
+
+            Console.WriteLine("Estimate for carpet cleaning service");
+            Console.Write("Enter the number of small carpets: ");
+            int numSmallCarpets = Convert.ToInt32(Console.ReadLine());
+            Console.Write("Enter the number of large carpets: ");
+            int numLargeCarpets = Convert.ToInt32(Console.ReadLine());
+
+            double TotalWithNoTax = (perSmallCharge * numSmallCarpets) + (perLargeCharge * numLargeCarpets);
+
+            Console.WriteLine($"Price per small Carpet: {perSmallCharge}");
+            Console.WriteLine($"Price per large Carpet: {perLargeCharge}");
+            Console.WriteLine($"Cost: {TotalWithNoTax:C}");
+            Console.WriteLine($"Tax:  {tax * TotalWithNoTax:C}");
             Console.WriteLine("===============================");
-            Console.WriteLine($"Total estimate:{cost+tax}$");
-            Console.WriteLine("This estimate is valid for 30 days");
-           
+            Console.WriteLine($"Total estimate: {TotalWithNoTax + (tax * TotalWithNoTax):C}");
+            Console.WriteLine($"This estimate is valid for {estimateDays} days");
         }
     }
-}
